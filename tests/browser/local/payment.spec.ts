@@ -14,6 +14,8 @@ async function open(page: Page, surface: 'invoice' | 'return', variant = 'defaul
 }
 
 async function ready(page: Page) {
+  // The server renders the ready state before the browser mounts the payment form.
+  await expect(page.getByTestId('stub-card')).toBeAttached();
   await expect(page.getByTestId('ac-payment')).toHaveAttribute('data-state', 'ready');
 }
 
