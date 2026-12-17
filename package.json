@@ -1,0 +1,33 @@
+{
+  "name": "customer-account-portal",
+  "description": "A self-service portal for store orders, returns, invoices and subscriptions. For sellers using Stripe who want to try Flint Pay in a sandbox.",
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "preview": "node tests/browser/support/preview.ts",
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "setup": "node --env-file-if-exists=.env scripts/setup.ts",
+    "check": "tsc --noEmit && node --test tests/unit/*.test.ts",
+    "test": "node --test tests/unit/*.test.ts",
+    "test:integration": "node --test tests/integration/*.test.ts",
+    "test:browser": "playwright test",
+    "check:backend": "tsc --noEmit -p tsconfig.backend.json && node --test tests/unit/*.test.ts tests/integration/*.test.ts"
+  },
+  "dependencies": {
+    "@flintpay/node": "8.0.0-beta.19",
+    "@hono/node-server": "^1.19.0",
+    "hono": "^4.10.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}
