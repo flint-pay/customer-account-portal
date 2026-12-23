@@ -75,7 +75,7 @@ npm run test:browser
 
 ## Limits before launch
 
-- This example is for test mode only. It pins `@flintpay/node` to `8.0.0-beta.19`. SDK method names and fields can change.
+- This example is for test mode only. It pins `@flintpay/node` to `9.0.0-beta.1`. SDK method names and fields can change.
 - The sample login and local SQLite storage are for development. SQLite stores session and checkout credentials in plaintext. Replace the login and protect credentials, backups, and session storage before adapting this for a real store.
 - Use HTTPS for a hosted app. Keep `APP_ORIGIN` aligned with the browser's origin and preserve the [security headers](src/security/headers.ts). Wallets need a registered HTTPS host.
 - Gift card purchase and the recipient page linked from gift card emails are outside this portal. Buyers can paste a recipient link into the Gift cards page. Subscription renewal invoices don't accept gift cards here.
