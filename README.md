@@ -4,7 +4,7 @@ Already selling with Stripe? See how a Flint Pay store can let buyers track a pa
 
 The portal reads orders and subscriptions from Flint Pay. It doesn't import your existing Stripe customers or orders. Stripe.js handles card entry when Flint requests it. You don't need a Stripe API key.
 
-[Sign up for Flint Pay](https://app.withflintpay.com/sign-up?ref=github-customer-account-portal) · [Customer account guide](https://developers.withflintpay.com/docs/guides/headless-customer-accounts) · [All examples](https://github.com/flint-pay/examples)
+[Sign up for Flint Pay](https://app.withflintpay.com/sign-up?ref=github-customer-account-portal) · [Customer account guide](https://developers.withflintpay.com/docs/guides/headless-customer-accounts?ref=github-customer-account-portal) · [All examples](https://github.com/flint-pay/examples)
 
 ![Illustration of a coffee shop account with an invoice due, a fulfilled order, and an active coffee subscription](docs/preview.svg)
 
@@ -56,7 +56,7 @@ Open [the sandbox app](http://localhost:4200), create an account, and enter the 
 
 [The server](src/app.ts) renders pages with Hono and reads current data from Flint. It doesn't require a webhook endpoint. A link from an email identifies the requested page. The app checks the signed-in buyer's access before showing it.
 
-[Credential selection](src/flint/auth.ts) stays on the server. A merchant key connects the verified login to a Flint customer. A [customer session](https://developers.withflintpay.com/docs/guides/customer-sessions) gives the buyer access to their own records. To [pay an invoice or exchange balance](https://developers.withflintpay.com/docs/guides/headless-checkout#collect-an-invoice-or-a-return-balance), the server gets a separate checkout credential scoped to that order.
+[Credential selection](src/flint/auth.ts) stays on the server. A merchant key connects the verified login to a Flint customer. A [customer session](https://developers.withflintpay.com/docs/guides/customer-sessions?ref=github-customer-account-portal) gives the buyer access to their own records. To [pay an invoice or exchange balance](https://developers.withflintpay.com/docs/guides/headless-checkout?ref=github-customer-account-portal#collect-an-invoice-or-a-return-balance), the server gets a separate checkout credential scoped to that order.
 
 The [payment code](src/payments/engine.ts) checks the amount the buyer saw. If a response is lost, it checks the existing attempt before starting another. Some payment methods require a redirect or additional authentication. Repeated failed gift card codes can open a Flint verification frame. A gift card that covers the whole balance needs no card entry.
 
